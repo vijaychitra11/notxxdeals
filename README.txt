@@ -27,4 +27,4 @@ SUPABASE PAYMENT CHECK (manual, no payment gateway needed)
   Flow: customer pays QR -> enters 12-digit UTR -> order saved as 'checking' ->
   you check your bank/UPI app -> set status to 'paid' or 'rejected' in
   Supabase Table Editor -> the customer's screen updates by itself.
-  Never use the service_role key in index.html. Only the anon key.
+  Use only the public key (anon eyJ... or sb_publishable_...). Never the service_role or sb_secret_ key.
