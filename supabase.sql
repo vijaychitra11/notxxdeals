@@ -34,3 +34,10 @@ grant execute on function submit_utr(text, text) to anon;
 
 -- YOU: open Table Editor > manual_payments, match amount + UTR in your bank app,
 -- then change status to 'paid' (verified becomes true) or 'rejected'.
+
+-- FIX for "401" errors when saving orders (safe to run again):
+grant usage on schema public to anon;
+grant insert on public.manual_payments to anon;
+drop policy if exists "place orders" on manual_payments;
+create policy "place orders" on manual_payments for insert to anon
+  with check (status = 'pending' and utr is null);
