@@ -359,7 +359,7 @@ ps=ps.filter(p=>p.l>0);requestAnimationFrame(f)})(t0)}
 if(RM)$('#launch').remove();else launch();
 const DET={sp:{inc:[],how:[],elig:[],terms:[]},ga:{inc:[],how:[],elig:[],terms:[]},cr:{inc:[],how:[],elig:[],terms:[]},nf:{inc:[],how:[],elig:[],terms:[]},au:{inc:[],how:[],elig:[],terms:[]},lk:{inc:[],how:[],elig:[],terms:[]}};
 function det(p){const d=DET[p.id]||{},S=(h,a)=>a&&a.length?`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';return S('What you get',d.inc)+S('How to redeem',d.how)+S('Who can use it',d.elig)+S('Terms',d.terms)}
-const UPI='',PAYEE='NOTXX DEALS',SB_URL='',SB_KEY='';
+const UPI='vijaychitra@fam',PAYEE='NOTXX DEALS',SB_URL='https://jvqtfsyrpizdgesvfzla.supabase.co',SB_KEY='sb_publishable_4Qg9aapgF7VSFYYkOP1cvA_lUQ1BoA9';
 function qrDraw(t){const el=$('#qr');if(!el)return;window.pid=window.pid||newId();
  const mk_=()=>{const q=qrcode(0,'M');q.addData('upi://pay?pa='+UPI+'&pn='+encodeURIComponent(PAYEE)+'&am='+t.toFixed(2)+'&cu=INR&tn='+encodeURIComponent(window.pid));q.make();el.innerHTML=`<img alt='UPI QR code for ${inr(t)}' src='${q.createDataURL(6,2)}'><small>Payment note: ${window.pid}</small>`};
  if(window.qrcode)mk_();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=mk_;document.head.append(s)}}
